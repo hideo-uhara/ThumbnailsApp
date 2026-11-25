@@ -11,7 +11,7 @@ import UIKit
 /*
 class ThumbnailGenerator: NSObject {
 
-	@concurrent func thumbnail(url: URL, size: CGSize = CGSize(width: 64.0, height: 64.0), scale: CGFloat) async throws -> UIImage? {
+	func thumbnail(url: URL, size: CGSize = CGSize(width: 64.0, height: 64.0), scale: CGFloat) async throws -> UIImage? {
 		
 		//try? await Task.sleep(nanoseconds: UInt64(1.0 * 1_000_000_000))
 		
@@ -38,6 +38,7 @@ class ThumbnailGenerator: NSObject {
 //
 // thumbnailの生成をシリアルに行う
 //
+/*
 actor ThumbnailGenerator: NSObject {
 	let semaphore: DispatchSemaphore = DispatchSemaphore(value: 0)
 	
@@ -70,4 +71,4 @@ actor ThumbnailGenerator: NSObject {
 		return image
 	}
 }
-
+*/
