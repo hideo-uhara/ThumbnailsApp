@@ -38,7 +38,6 @@ class ThumbnailGenerator: NSObject {
 //
 // thumbnailの生成をシリアルに行う
 //
-/*
 actor ThumbnailGenerator: NSObject {
 	let semaphore: DispatchSemaphore = DispatchSemaphore(value: 0)
 	
@@ -71,4 +70,4 @@ actor ThumbnailGenerator: NSObject {
 		return image
 	}
 }
-*/
+
