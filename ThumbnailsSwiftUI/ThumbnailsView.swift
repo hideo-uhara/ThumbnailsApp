@@ -75,7 +75,7 @@ struct ThumbnailsContentView: View {
 	@State var url: URL! = nil {
 		didSet {
 			if self.isStartAccessingSecurityScopedResource {
-				oldValue.stopAccessingSecurityScopedResource()
+				oldValue?.stopAccessingSecurityScopedResource()
 			}
 			
 			self.isStartAccessingSecurityScopedResource = url.startAccessingSecurityScopedResource()
@@ -144,7 +144,7 @@ struct ThumbnailsContentView: View {
 							} else {
 								ProgressView()
 									.frame(width: 60.0, height: 60.0)
-									.task {
+									.task(priority: .utility) {
 										do {
 											fileItem.thumbnail = try await self.thumbnailGenerator.thumbnail(url: fileItem.url, scale: self.displayScale) ?? Image(systemName: "xmark.circle")
 											
