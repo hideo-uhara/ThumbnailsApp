@@ -146,7 +146,7 @@ struct ThumbnailsContentView: View {
 									.frame(width: 60.0, height: 60.0)
 									.task(priority: .utility) {
 										do {
-											fileItem.thumbnail = try await self.thumbnailGenerator.thumbnail(url: fileItem.url, scale: self.displayScale) ?? Image(systemName: "xmark.circle")
+											fileItem.thumbnail = try await self.thumbnailGenerator.thumbnail(url: fileItem.url, size: CGSize(width: 60.0, height: 60.0), scale: self.displayScale) ?? Image(systemName: "xmark.circle")
 											
 										} catch {
 											print(error.localizedDescription + " \(fileItem.url.lastPathComponent)")

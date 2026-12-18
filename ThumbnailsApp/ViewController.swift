@@ -128,7 +128,7 @@ extension ViewController: UITableViewDataSource {
 				do {
 					let scale: CGFloat = self.view?.window?.windowScene?.screen.scale ?? UIScreen.main.scale
 					
-					fileItem.thumbnail = try await self.thumbnailGenerator.thumbnail(url: fileItem.url, scale: scale) ?? UIImage(systemName: "xmark.circle")
+					fileItem.thumbnail = try await self.thumbnailGenerator.thumbnail(url: fileItem.url, size: imageView.frame.size, scale: scale) ?? UIImage(systemName: "xmark.circle")
 					
 					// imageは非同期で作成されるので、作成された時点でcellのfileItemが同じかチェック
 					if tableViewcell.fileItem === fileItem {
